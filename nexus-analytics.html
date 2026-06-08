@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NEXUS_ANALYTICS — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="logo"><span>//</span> NEXUS<span>_</span>ANALYTICS</div>
+    <div class="page-title">Performance Overview</div>
+  </div>
+  <div class="status">
+    <div class="dot"></div>
+    LIVE · Q2 2026
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Total Revenue</div>
+    <div class="kpi-value">$284K</div>
+    <div class="kpi-delta up">↑ 12.4% MoM</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Visitors</div>
+    <div class="kpi-value">94.2K</div>
+    <div class="kpi-delta up">↑ 8.1% MoM</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Conversion</div>
+    <div class="kpi-value">3.87%</div>
+    <div class="kpi-delta down">↓ 0.3% MoM</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Avg. Session</div>
+    <div class="kpi-value">4:32</div>
+    <div class="kpi-delta up">↑ 0:18 MoM</div>
+  </div>
+</div>
+
+<div class="charts-row">
+  <div class="chart-card">
+    <div class="chart-title">Revenue · 6 months</div>
+    <div style="position:relative;height:200px;">
+      <canvas id="lineChart"></canvas>
+    </div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Traffic by channel</div>
+    <div style="position:relative;height:200px;">
+      <canvas id="barChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="ai-panel">
+  <div class="ai-panel-badge">AI ANALYST</div>
+  <div class="ai-messages" id="aiMessages">
+    <div class="msg ai">Analyst online. I have full visibility into this dashboard's KPIs and trends. Ask me anything about the data.</div>
+  </div>
+  <div class="chips">
+    <div class="chip" onclick="askChip(this)">WHY DID CONVERSION DROP?</div>
+    <div class="chip" onclick="askChip(this)">BEST PERFORMING CHANNEL?</div>
+    <div class="chip" onclick="askChip(this)">Q3 REVENUE FORECAST?</div>
+    <div class="chip" onclick="askChip(this)">SESSION TIME INSIGHTS?</div>
+  </div>
+  <div class="input-row">
+    <input class="ai-input" id="aiInput" placeholder="Ask about your data..." onkeydown="if(event.key==='Enter')sendAI()" />
+    <button class="send-btn" id="aiBtn" onclick="sendAI()">SEND</button>
+  </div>
+</div>
+
+<div class="footer">NEXUS_ANALYTICS · PORTFOLIO PROJECT · BUILT WITH ANTHROPIC API + CHART.JS</div>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NEXUS_ANALYTICS — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="logo"><span>//</span> NEXUS<span>_</span>ANALYTICS</div>
+    <div class="page-title">Performance Overview</div>
+  </div>
+  <div class="status">
+    <div class="dot"></div>
+    LIVE · Q2 2026
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Total Revenue</div>
+    <div class="kpi-value">$284K</div>
+    <div class="kpi-delta up">↑ 12.4% MoM</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Visitors</div>
+    <div class="kpi-value">94.2K</div>
+    <div class="kpi-delta up">↑ 8.1% MoM</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Conversion</div>
+    <div class="kpi-value">3.87%</div>
+    <div class="kpi-delta down">↓ 0.3% MoM</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Avg. Session</div>
+    <div class="kpi-value">4:32</div>
+    <div class="kpi-delta up">↑ 0:18 MoM</div>
+  </div>
+</div>
+
+<div class="charts-row">
+  <div class="chart-card">
+    <div class="chart-title">Revenue · 6 months</div>
+    <div style="position:relative;height:200px;">
+      <canvas id="lineChart"></canvas>
+    </div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Traffic by channel</div>
+    <div style="position:relative;height:200px;">
+      <canvas id="barChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="ai-panel">
+  <div class="ai-panel-badge">AI ANALYSIS</div>
+  <div class="ai-messages" id="aiMessages">
+    <div class="msg ai">Analyst online. I have full visibility into this dashboard's KPIs and trends. Ask me anything about the data! :D</div>
+  </div>
+  <div class="chips">
+    <div class="chip" onclick="askChip(this)">WHY DID CONVERSION DROP?</div>
+    <div class="chip" onclick="askChip(this)">BEST PERFORMING CHANNEL?</div>
+    <div class="chip" onclick="askChip(this)">Q3 REVENUE FORECAST?</div>
+    <div class="chip" onclick="askChip(this)">SESSION TIME INSIGHTS?</div>
+  </div>
+  <div class="input-row">
+    <input class="ai-input" id="aiInput" placeholder="Ask about your data..." onkeydown="if(event.key==='Enter')sendAI()" />
+    <button class="send-btn" id="aiBtn" onclick="sendAI()">SEND</button>
+  </div>
+</div>
+
+<div class="footer">NEXUS_ANALYTICS · PORTFOLIO PROJECT · BUILT WITH CHART.JS</div>
+
+<script src="script.js"></script>
+</body>
+</html>
