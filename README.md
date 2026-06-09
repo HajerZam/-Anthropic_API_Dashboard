@@ -8,7 +8,7 @@ A browser-based analytics dashboard with an AI analyst panel. Built with vanilla
 
 ## What I built and why?
 
-I wanted a portfolio project that showed I could do more than just wire up components, something that demonstrated data visualization, API integration, CSS layout, and a simple but design. I took inspiration from SaaS dashboards like Vercel Analytics and Linear and tried to capture that "dark terminal" aesthetic.
+I wanted a portfolio project that showed I could do more than just wire up components, something that demonstrated data visualization, API integration, CSS layout, and a simple but cool design. I took inspiration from SaaS dashboards like Vercel Analytics and Linear and tried to capture that "dark terminal" aesthetic.
 
 The result is a dashboard that tracks fictional Q2 2026 KPIs: revenue, visitors, conversion rate, session duration with a 6-month revenue line chart, a traffic-by-channel bar chart, and an AI analyst panel you can query in natural language.
 
